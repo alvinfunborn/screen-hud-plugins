@@ -1,0 +1,33 @@
+<!doctype html>
+<meta charset="utf-8">
+<style>
+#card { position:absolute; left:var(--hud-x); top:var(--hud-y); transform:translate(-50%,-50%);
+  padding:12px 18px; border-radius:12px; background:#101720eb; color:#69e5bc; text-align:left;
+  box-shadow:0 4px 14px #0003; max-width:85vw; width:max-content; overflow-wrap:anywhere;
+  font:600 22px/1.25 "Segoe UI",sans-serif; border-left:3px solid currentColor; }
+time { display:block; color:#ced7e1; font:13px/1.5 Consolas,monospace; margin-top:4px; }
+time[hidden] { display:none }
+</style>
+<div id="card"><div id="message"></div><time></time></div>
+<script>
+const card = document.querySelector('#card');
+const label = document.querySelector('#message');
+const clock = document.querySelector('time');
+let timer;
+function tick() {
+  const now = new Date();
+  clock.dateTime = now.toISOString();
+  clock.textContent = now.toLocaleTimeString([], {hour12:false}) + '  ·  ' + Math.floor(now.getTime()/1000);
+}
+ScreenHUD.onUpdate(({settings, hidden}) => {
+  label.textContent = settings.message || "Hello, World!";
+  card.style.color = settings.color;
+  card.style.fontSize = settings.size + 'px';
+  clock.hidden = !settings.time;
+  clearInterval(timer);
+  if (settings.time && !hidden) {
+    tick();
+    timer = setInterval(tick, 1000);
+  }
+});
+</script>
