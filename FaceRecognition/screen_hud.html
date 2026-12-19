@@ -1,0 +1,44 @@
+<!doctype html>
+<meta charset="utf-8">
+<style>
+canvas {position:absolute;inset:0;width:100%;height:100%}
+aside {position:absolute; background:#201e17; color:#ffe9a2; border-radius:6px;
+  padding:6px 10px; font:14px/1.4 system-ui,sans-serif}
+</style>
+<canvas></canvas><aside hidden></aside>
+<script>
+const canvas = document.querySelector('canvas');
+const note = document.querySelector('aside');
+const ctx = canvas.getContext('2d');
+const zh = navigator.language.startsWith('zh');
+const warnings = {
+  invalid: zh ? '参考照片需各含一张清晰人脸，暂时遮挡全部人脸' : 'Use one clear face per photo. Masking all detections.',
+  crowd: zh ? '人脸过多，暂时遮挡全部人脸' : 'Crowded scene. Masking all detections.',
+  small: zh ? '请扩大选区' : 'Select a larger area.'
+};
+function render(state) {
+  if (!state) return;
+  const {data, hidden, width, height, rect, x, y, settings} = state;
+  const w = innerWidth, h = innerHeight;
+  if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
+  ctx.clearRect(0, 0, w, h);
+  note.hidden = true;
+  if (hidden || !data || !rect) return;
+  const ox = w * (rect[0] + x - 50) / 100, oy = h * (rect[1] + y - 50) / 100;
+  const sx = w * rect[2] / width / 100, sy = h * rect[3] / height / 100;
+  const padding = settings.margin / 100;
+  ctx.fillStyle = settings.color;
+  for (const [left, top, bw, bh] of data.boxes) {
+    ctx.fillRect(ox+(left-bw*padding)*sx, oy+(top-bh*padding)*sy,
+                 bw*(1+padding*2)*sx, bh*(1+padding*2)*sy);
+  }
+  if (data.warning) {
+    note.textContent = warnings[data.warning];
+    note.hidden = false;
+    note.style.left = Math.max(0, ox)+'px';
+    note.style.top = Math.max(0, oy)+'px';
+  }
+}
+ScreenHUD.onUpdate(render);
+addEventListener('resize', () => render(ScreenHUD.state));
+</script>

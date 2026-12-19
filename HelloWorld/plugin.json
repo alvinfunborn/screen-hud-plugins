@@ -1,0 +1,47 @@
+{
+  "api": 1,
+  "id": "org.screenhud.helloworld",
+  "title": "HelloWorld",
+  "version": "1.1.0",
+  "runtime": "html",
+  "description": "An editable greeting with an optional timestamp.",
+  "input": "none",
+  "output": "layer",
+  "trigger": "page",
+  "interval": 0,
+  "files": [],
+  "network": [],
+  "dependencies": [],
+  "settings": {
+    "message": {
+      "type": "string",
+      "title": "Greeting",
+      "maxLength": 48,
+      "default": "Hello, World!",
+      "order": 0
+    },
+    "color": {
+      "type": "string",
+      "format": "color",
+      "title": "Color",
+      "default": "#69e5bc",
+      "order": 1
+    },
+    "size": {
+      "type": "integer",
+      "title": "Text size",
+      "default": 22,
+      "minimum": 12,
+      "maximum": 44,
+      "step": 1,
+      "format": "slider",
+      "order": 2
+    },
+    "time": {
+      "type": "boolean",
+      "title": "Show timestamp",
+      "default": true,
+      "order": 3
+    }
+  }
+}

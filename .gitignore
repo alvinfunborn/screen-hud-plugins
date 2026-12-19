@@ -1,3 +1,8 @@
 packages/
 .venv/
 __pycache__/
+resources/
+known_faces/
+*.jpg
+*.png
+*.onnx
