@@ -1,0 +1,54 @@
+{
+  "api": 1,
+  "version": "1.0.0",
+  "runtime": "html",
+  "trigger": "page",
+  "interval": 0,
+  "input": "none",
+  "output": "layer",
+  "network": [],
+  "files": [],
+  "dependencies": [],
+  "id": "org.screenhud.focusring",
+  "title": "Focus ring",
+  "description": "A center circle for aim practice or framing a subject.",
+  "settings": {
+    "color": {
+      "title": "Color",
+      "type": "string",
+      "format": "color",
+      "default": "#ffcf55",
+      "order": 0,
+      "group": "Appearance"
+    },
+    "radius": {
+      "title": "Radius (px)",
+      "type": "integer",
+      "default": 22,
+      "minimum": 4,
+      "maximum": 128,
+      "step": 1,
+      "format": "slider",
+      "order": 1,
+      "group": "Dimensions"
+    },
+    "stroke": {
+      "title": "Line width (px)",
+      "type": "integer",
+      "default": 2,
+      "minimum": 1,
+      "maximum": 8,
+      "step": 1,
+      "format": "slider",
+      "order": 2,
+      "group": "Dimensions"
+    },
+    "shadow": {
+      "title": "Drop shadow",
+      "type": "boolean",
+      "default": true,
+      "order": 1,
+      "group": "Appearance"
+    }
+  }
+}

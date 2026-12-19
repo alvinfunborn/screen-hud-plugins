@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<style>
+  body {margin:0;overflow:hidden}
+  canvas {position:fixed;inset:0}
+</style>
+<canvas></canvas>
+<script>
+const canvas = document.querySelector('canvas');
+const ctx = canvas.getContext('2d');
+function draw() {
+  const dpr = window.devicePixelRatio || 1;
+  canvas.width = Math.round(innerWidth * dpr);
+  canvas.height = Math.round(innerHeight * dpr);
+  const { settings: s, x, y } = ScreenHUD.state;
+  ctx.translate(Math.round(canvas.width * x / 100), Math.round(canvas.height * y / 100));
+  ctx.fillStyle = ctx.strokeStyle = s.color;
+  ctx.lineWidth = Number(s.stroke);
+  ctx.shadowColor = 'rgba(0,0,0,.88)';
+  ctx.shadowBlur = s.shadow ? 2 : 0;
+  ctx.beginPath();
+  ctx.arc(0, 0, Number(s.radius), 0, Math.PI*2);
+  ctx.stroke();
+  ctx.fillRect(-1,-1,2,2);
+}
+ScreenHUD.onUpdate(draw);
+window.addEventListener('resize', () => { if (ScreenHUD.state) draw(); });
+</script>
+</html>

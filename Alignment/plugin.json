@@ -1,0 +1,53 @@
+{
+  "api": 1,
+  "version": "1.0.0",
+  "runtime": "html",
+  "trigger": "page",
+  "interval": 0,
+  "input": "none",
+  "output": "layer",
+  "network": [],
+  "files": [],
+  "dependencies": [],
+  "id": "org.screenhud.alignment",
+  "title": "Alignment guides",
+  "description": "A pair of guide lines for centering artwork or aligning windows.",
+  "settings": {
+    "color": {
+      "title": "Color",
+      "type": "string",
+      "format": "color",
+      "default": "#3ddcff",
+      "order": 0,
+      "group": "Appearance"
+    },
+    "length": {
+      "title": "Arm length (px)",
+      "type": "integer",
+      "default": 160,
+      "minimum": 1,
+      "maximum": 4096,
+      "step": 1,
+      "order": 1,
+      "group": "Dimensions"
+    },
+    "stroke": {
+      "title": "Line width (px)",
+      "type": "integer",
+      "default": 1,
+      "minimum": 1,
+      "maximum": 8,
+      "step": 1,
+      "format": "slider",
+      "order": 2,
+      "group": "Dimensions"
+    },
+    "shadow": {
+      "title": "Drop shadow",
+      "type": "boolean",
+      "default": true,
+      "order": 1,
+      "group": "Appearance"
+    }
+  }
+}

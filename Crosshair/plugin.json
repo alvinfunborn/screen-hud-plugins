@@ -1,0 +1,77 @@
+{
+  "api": 1,
+  "version": "1.0.0",
+  "runtime": "html",
+  "trigger": "page",
+  "interval": 0,
+  "input": "none",
+  "output": "layer",
+  "network": [],
+  "files": [],
+  "dependencies": [],
+  "id": "org.screenhud.crosshair",
+  "title": "Custom crosshair",
+  "description": "Fine-tune the gap, arm length, stroke and center dot.",
+  "settings": {
+    "color": {
+      "title": "Color",
+      "type": "string",
+      "format": "color",
+      "default": "#69e5bc",
+      "order": 0,
+      "group": "Appearance"
+    },
+    "gap": {
+      "title": "Gap (px)",
+      "type": "integer",
+      "default": 4,
+      "minimum": 0,
+      "maximum": 24,
+      "step": 1,
+      "format": "slider",
+      "order": 1,
+      "group": "Dimensions"
+    },
+    "length": {
+      "title": "Arm length (px)",
+      "type": "integer",
+      "default": 10,
+      "minimum": 1,
+      "maximum": 40,
+      "step": 1,
+      "format": "slider",
+      "order": 2,
+      "group": "Dimensions"
+    },
+    "stroke": {
+      "title": "Line width (px)",
+      "type": "integer",
+      "default": 2,
+      "minimum": 1,
+      "maximum": 8,
+      "step": 1,
+      "format": "slider",
+      "order": 3,
+      "group": "Dimensions"
+    },
+    "dot": {
+      "title": "Center dot radius (px)",
+      "type": "integer",
+      "default": 1,
+      "minimum": 0,
+      "maximum": 6,
+      "step": 1,
+      "format": "slider",
+      "description": "Set to 0 to hide the dot.",
+      "order": 4,
+      "group": "Dimensions"
+    },
+    "shadow": {
+      "title": "Drop shadow",
+      "type": "boolean",
+      "default": true,
+      "order": 1,
+      "group": "Appearance"
+    }
+  }
+}
